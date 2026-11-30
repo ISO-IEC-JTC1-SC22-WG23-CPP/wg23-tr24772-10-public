@@ -2550,6 +2550,7 @@ No information about the number or types of the parameters is supplied by the co
 <p>To avoid the vulnerability or mitigate its ill effects, C++ software developers can:</p>
 <ul>
 <li>Apply the avoidance mechanism of ISO/IEC 24772-1:2024, 6.39.5;</li>
+<li>Avoid the use of C-style allocation and deallocations: <code class="sourceCode cpp">malloc()</code>, <code class="sourceCode cpp">realloc()</code>, <code class="sourceCode cpp">calloc()</code>, and <code class="sourceCode cpp">free()</code>.</li>
 <li>Prefer containers, like the standard library containers, over other forms of memory management; Otherwise, consider smart pointers and their factory functions to allocate and manage heap memory;</li>
 <li>For heap fragmentation issues or similar specific allocation strategy needs, use special memory resource objects with appropriate allocation strategies;</li>
 <li>If using <code class="sourceCode cpp"><span class="bu">std::</span>shared_ptr</code> in potentially cyclic data structures, break cycles using <code class="sourceCode cpp"><span class="bu">std::</span>weak_ptr</code> and be aware of potentially unreleased memory when only weak pointers remain;</li>
