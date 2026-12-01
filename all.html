@@ -2124,7 +2124,7 @@ if (i == 10){
 <h2 id="off-by-one-error-xzh">6.30 Off-by-one Error [XZH]</h2>
 <h3 id="applicability-to-language">6.30.1 Applicability to language</h3>
 <p>The vulnerability as described in ISO/IEC 24772-1:2024, 6.30 applies to C++.</p>
-<p>Arrays are a common place for off by one errors to manifest. In C++, arrays are indexed starting at 0, causing the common mistake of looping from 0 to the size of the array as in:</p>
+<p>Arrays are a common place for off by one errors to manifest. In ISO/IEC 14882:2023 specifies that arrays are indexed starting at 0, causing the common mistake of looping from 0 to the size of the array as in:</p>
 <div class="sourceCode" id="cb129"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb129-1"><a href="#cb129-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> foo() {</span>
 <span id="cb129-2"><a href="#cb129-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> a[<span class="dv">10</span>];</span>
 <span id="cb129-3"><a href="#cb129-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> i;</span>
@@ -2132,9 +2132,9 @@ if (i == 10){
 <span id="cb129-5"><a href="#cb129-5" aria-hidden="true" tabindex="-1"></a>      ...</span>
 <span id="cb129-6"><a href="#cb129-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (<span class="dv">0</span>);</span>
 <span id="cb129-7"><a href="#cb129-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
-<p>C++ mitigates the issue of sentinel values in strings document in ISO/IEC 24772-1, 6.30 by providing the <code class="sourceCode cpp">string</code> class and the <code class="sourceCode cpp">string_view</code> class.</p>
-<p>C++ does not flag accesses outside of array bounds, so an off by one error may not be as detectable in C++ as in some other languages. Several good and freely available tools can be used to help detect accesses beyond the bounds of arrays that are caused by an off by one error. However, such tools will not help in the case where only a portion of the array is used, and the access is still within the bounds of the array.</p>
-<p>C++ mitigates these issues by providing</p>
+<p>ISO/IEC 14882:2023 mitigates the issue of sentinel values in strings document in ISO/IEC 24772-1, 6.30 by providing the <code class="sourceCode cpp">string</code> class and the <code class="sourceCode cpp">string_view</code> class.</p>
+<p>ISO/IEC 14882:2023 does not flag accesses outside of array bounds as runtime errors, so an off by one error is not be as detectable in C++ as in some other languages. Several good and freely available tools can be used to help detect accesses beyond the bounds of arrays that cause an off by one error. However, such tools will not help in the case where only a portion of the array is used, and the access is still within the bounds of the array.</p>
+<p>ISO/IEC 14882:2023 mitigates these issues by providing</p>
 <ul>
 <li><p>Range-based for loops</p></li>
 <li><p><code class="sourceCode cpp">std</code> algorithms</p></li>
@@ -2147,7 +2147,7 @@ if (i == 10){
 <ul>
 <li><p>apply the avoidance mechanisms of ISO/IEC 24772-1:2024, 6.30.5;</p></li>
 <li><p>Use careful programming, testing of border conditions, and static analysis tools to detect off-by-one errors in C++; and</p></li>
-<li><p>use range-based for loops, “std” algorithms, iterator style loops terminated by !=, or container classes in preference to C-style arrays and structures.</p></li>
+<li><p>use range-based <code class="sourceCode cpp"><span class="cf">for</span></code> loops, <code class="sourceCode cpp">std</code> algorithms, iterator style loops terminated by <code class="sourceCode cpp">!=</code>, or container classes in preference to C-style arrays and structures.</p></li>
 </ul>
 <blockquote>
 <p>See also the C++ Core guidelines ES.1, ES.42, ES.71, SL.con.3 (more to come)</p>
