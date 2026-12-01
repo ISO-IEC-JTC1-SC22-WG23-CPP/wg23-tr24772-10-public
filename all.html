@@ -1297,15 +1297,8 @@ If such is meaningful, then <code>std::bit_cast</code> reduces the risk of some 
 </ul>
 <h2 id="XYH">6.13 NULL Pointer Dereference [XYH]</h2>
 <h3 id="applicability-to-language">6.13.1 Applicability to language</h3>
-<p>The vulnerability as described in ISO IEC 24772-1:2024, 6.13 applies to C++. Dereferencing a pointer with the value of <code class="sourceCode cpp"><span class="kw">nullptr</span></code> is undefined behavior <a href="#EWF">[EWF]</a>.</p>
-<p>Using pointers is inherently problematic especially for function parameters and return values, due to the following issues:</p>
-<ul>
-<li>is a <code class="sourceCode cpp"><span class="kw">nullptr</span></code> value valid in context?</li>
-<li>is there protection against dereference of a <code class="sourceCode cpp"><span class="kw">nullptr</span></code> value?</li>
-<li>is it a single object or an array of objects? (<code class="sourceCode cpp">T[]</code> as a function parameter type is identical to <code class="sourceCode cpp">T*</code>)</li>
-<li>what is the lifetime of the target of the pointer?</li>
-<li>who has ownership of the target object?</li>
-</ul>
+<p>The vulnerability as described in ISO IEC 24772-1:2024, 6.13 applies to C++. Dereferencing a pointer with the value of <code class="sourceCode cpp"><span class="kw">nullptr</span></code> in ISO/IEC 14882:2023 is undefined behavior <a href="#EWF">[EWF]</a>.</p>
+<p>Using pointers is inherently problematic especially for function parameters and return values, due to the following issues: - is a <code class="sourceCode cpp"><span class="kw">nullptr</span></code> value valid in context? - is there protection against dereference of a <code class="sourceCode cpp"><span class="kw">nullptr</span></code> value? - is it a single object or an array of objects? (<code class="sourceCode cpp">T[]</code> as a function parameter type is identical to <code class="sourceCode cpp">T*</code>) - what is the lifetime of the target of the pointer? - who has ownership of the target object?</p>
 <p>Using values instead of pointers sidesteps all pointer vulnerabilities, especially when returned from a function. For example, standard library containers like <code class="sourceCode cpp"><span class="bu">std::</span>vector</code> have value semantics and do not suffer from this vulnerability.</p>
 <p>C++ references cannot be null in a well-defined program and solve the null-dereferencing vulnerability. They are particularly useful as function parameters. Using a reference as function return type requires the caller to avoid accessing an object outisde of its lifetime (see <a href="#XYK">[XYK]</a>, <a href="#DCM">[DCM]</a>).</p>
 <p>If absence of a value is necessary, a class type for optional values such as <code class="sourceCode cpp"><span class="bu">std::</span>optional</code> provides well-defined behaviour and single-object ownership. In case of attempting to access the value of an empty <code class="sourceCode cpp"><span class="bu">std::</span>optional</code> an exception is thrown.</p>
@@ -1319,7 +1312,7 @@ If such is meaningful, then <code>std::bit_cast</code> reduces the risk of some 
 <li><p>Use <code class="sourceCode cpp"><span class="bu">std::</span>optional</code> instead of a pointer to represent a potentially empty value.</p></li>
 <li><p>Use containers with value semantics instead of plain arrays such as <code class="sourceCode cpp"><span class="bu">std::</span>array</code>, <code class="sourceCode cpp"><span class="bu">std::</span>vector</code>.</p></li>
 <li><p>Use <code class="sourceCode cpp">make_unique()</code> or <code class="sourceCode cpp">make_shared()</code> for dynamically allocating objects.</p></li>
-<li><p>If using objects of pointer-like types that may be a <code class="sourceCode cpp"><span class="kw">nullptr</span></code> value is unavoidable, apply the avoidance mechanisms of ISO/IEC 24772-1:2024, 6.13.5.</p></li>
+<li><p>If using objects of pointer-like types that can be a <code class="sourceCode cpp"><span class="kw">nullptr</span></code> value is unavoidable, apply the avoidance mechanisms of ISO/IEC 24772-1:2024, 6.13.5.</p></li>
 <li><p>Use static and dynamic analysis tools to detect potential violations of this guideline.</p></li>
 </ul>
 <h2 id="XYK">6.14 Dangling Reference to Heap [XYK]</h2>
