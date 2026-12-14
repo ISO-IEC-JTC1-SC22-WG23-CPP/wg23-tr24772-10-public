@@ -1467,8 +1467,7 @@ If such is meaningful, then <code>std::bit_cast</code> reduces the risk of some 
 <h2 id="identifier-name-reuse-yow">6.20 Identifier Name Reuse [YOW]</h2>
 <h3 id="applicability-to-language">6.20.1 Applicability to language</h3>
 <p>The vulnerability as described in ISO/IEC 24772-1:2024, 6.20 exists in C++, except for the second issue of limited identifier length.</p>
-<p>In C++ all characters in an identifier are significant.</p>
-<p>In C++ the same name can be used for different functions as long as they have distinct parameters or different scopes where they are defined.</p>
+<p>ISO/IEC 14882 specifies that all characters in an identifier are significant. Therefore, the same name can be used for different functions as long as they have distinct parameters or different scopes where they are defined.</p>
 <p>See also <a href="#namelookup">4.3 Name Lookup and Overload Resolution</a>.</p>
 <p><em>Using directives</em> don’t import a name to the current scope. Only names not found in the current or its surrounding scopes up to the common scope shared with the namespace in the using directive will be made accessible.</p>
 <pre><code>namespace NS1 {
