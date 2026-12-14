@@ -1359,7 +1359,8 @@ If such is meaningful, then <code>std::bit_cast</code> reduces the risk of some 
 </ul>
 <h2 id="FIF">6.15 Arithmetic Wrap-around Error [FIF]</h2>
 <h3 id="applicability-to-language">6.15.1 Applicability to language</h3>
-<p>The vulnerability as documented in ISO/IEC 24772-1:2024, 6.15 applies to C++, since overflow situations are undefined behaviour <a href="#EWF">[EWF]</a> for signed integer arithemtic and wrap-around for unsigned integer arithmetic, which can lead to surprising results. C++ specifies that</p>
+<p>The vulnerability as documented in ISO/IEC 24772-1:2024, 6.15 applies to C++, since overflow situations are undefined behaviour <a href="#EWF">[EWF]</a> for signed integer arithemtic and wrap-around for unsigned integer arithmetic, which can lead to surprising results.</p>
+<p>ISO/IEC 14882 specifies that</p>
 <ul>
 <li>although signed integers are defined to be represented as two’s complement, signed integer overflow is undefined behaviour,</li>
 <li>unsigned integer arithmetic is defined to wrap-around (modulo arithmetic) and not overflow,</li>
