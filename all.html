@@ -2881,7 +2881,7 @@ return foo; // matches global foo not base&lt;T&gt;::foo [1]
 </ul>
 <h2 id="unanticipated-exceptions-from-library-routines-hjw">6.50. Unanticipated Exceptions from Library Routines [HJW]</h2>
 <h3 id="applicability-to-language">6.50.1 Applicability to language</h3>
-<p>The vulnerability as documented in ISO IEC 24772-1:2024, 6.50 applies to C++. C++ supports both the exception mechanism and the error return mechanism. This clause assumes that any exceptions thrown by an external library are compatible with C++, otherwise the result is either implementation-defined or undefined (see <span id="DJS">Inter-language calling [DJS]</span>).</p>
+<p>The vulnerability as documented in ISO IEC 24772-1:2024, 6.50 applies to C++. ISO/IEC 14882 specifies support for both the exception mechanism and the error return mechanism. This clause assumes that any exceptions thrown by an external library are compatible with C++, otherwise the result is either implementation-defined or undefined (see <span id="DJS">Inter-language calling [DJS]</span>).</p>
 <p>When calling a function from a library whose source code is not visible, an unknown exception can be thrown. For such cases, the exception thrown from such a function is guaranteed to be caught by <code class="sourceCode cpp"><span class="cf">catch</span>(...)</code>. See <span id="OYB">Ignored Error Status and Unhandled Exceptions [OYB]</span>.</p>
 <h3 id="avoidance-mechanisms-for-language-users">6.50.2 Avoidance mechanisms for language users</h3>
 <p>To avoid the vulnerability or mitigate its ill effects, C++ software developers can:</p>
@@ -2893,8 +2893,8 @@ return foo; // matches global foo not base&lt;T&gt;::foo [1]
 <h2 id="NMP">6.51 Pre-processor Directives [NMP]</h2>
 <h3 id="applicability-to-language">6.51.1 Applicability to language</h3>
 <p>The vulnerability as documented in ISO/IEC 24772-1:2024, 6.51 applies to C++.</p>
-<p>The C++ pre-processor allows the use of macros that are text-replaced before compilation.</p>
-<p>Function-like macros look similar to functions but have different semantics. Because the arguments are text-replaced, expressions passed to a function-like macro may be evaluated multiple times. This can result in unintended and undefined behaviour <a href="#EWF">[EWF]</a> if the arguments have side effects or are pre-processor directives. Additionally, the arguments and body of function-like macros should be fully parenthesized to avoid unintended and undefined behaviour.</p>
+<p>ISO/IEC 14882 specifies a pre-processor that allows the use of macros that are text-replaced before compilation.</p>
+<p>Function-like macros appear similar to functions but have different semantics. Because the arguments are text-replaced, expressions passed to a function-like macro can be evaluated multiple times. This can result in unintended and undefined behaviour <a href="#EWF">[EWF]</a> if the arguments have side effects or are pre-processor directives. Additionally, the arguments and body of function-like macros should be fully parenthesized to avoid unintended and undefined behaviour.</p>
 <p>The following code example demonstrates undefined behaviour when a function-like macro is called with arguments that have side-effects (in this case, the increment operator) .</p>
 <div class="sourceCode" id="cb159"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb159-1"><a href="#cb159-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#define CUBE</span>(X)<span class="pp"> </span>((X)<span class="pp"> </span>*<span class="pp"> </span>(X)<span class="pp"> </span>*<span class="pp"> </span>(X))</span>
 <span id="cb159-2"><a href="#cb159-2" aria-hidden="true" tabindex="-1"></a><span class="co">// ...</span></span>
