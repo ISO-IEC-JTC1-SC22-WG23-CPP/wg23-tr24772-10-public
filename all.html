@@ -2673,7 +2673,7 @@ return foo; // matches global foo not base&lt;T&gt;::foo [1]
 </ul>
 <h2 id="BLP">6.42 Violations of the Liskov Substitution Principle or the Contract Model [BLP]</h2>
 <h3 id="applicability-to-language">6.42.1 Applicability to language</h3>
-<p>The vulnerability as documented in ISO/IEC 24772-1:2024, 6.42 applies to C++. C++ leaves verification of the correctness of an overridden call to the programmer.</p>
+<p>The vulnerability as documented in ISO/IEC 24772-1:2024, 6.42 applies to C++. ISO/IEC 14882 leaves verification of the correctness of an overridden call to the programmer.</p>
 <p>The vulnerability can be mitigated by a style of programming that uses wrapper functions to check preconditions, calls a virtual function to perform the required functionality and subsequently checks the postconditions before returning.</p>
 <p>An example is provided below.</p>
 <div class="sourceCode" id="cb153"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb153-1"><a href="#cb153-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Base  {</span>
@@ -2704,7 +2704,7 @@ return foo; // matches global foo not base&lt;T&gt;::foo [1]
 </blockquote>
 <h2 id="redispatching-pph">6.43 Redispatching [PPH]</h2>
 <h3 id="applicability-to-language">6.43.1 Applicability to language</h3>
-<p>The vulnerability as documented in ISO/IEC 24772-1:2024, 6.43 applies to C++ for virtual functions, except for constructors and destructors which are not dispatching.</p>
+<p>The vulnerability as documented in ISO/IEC 24772-1:2024, 6.43 applies to ISO/IEC 14882 for virtual functions, except for constructors and destructors which are not dispatching.</p>
 <p>An example of the infinite recursion in C++ is:</p>
 <div class="sourceCode" id="cb154"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb154-1"><a href="#cb154-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
 <span id="cb154-2"><a href="#cb154-2" aria-hidden="true" tabindex="-1"></a></span>
