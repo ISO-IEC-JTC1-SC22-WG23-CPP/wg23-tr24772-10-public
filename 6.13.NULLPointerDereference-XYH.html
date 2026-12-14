@@ -216,7 +216,7 @@
 </header>
 <h2 id="XYH">6.13 NULL Pointer Dereference [XYH]</h2>
 <h3 id="applicability-to-language">6.13.1 Applicability to language</h3>
-<p>The vulnerability as described in ISO IEC 24772-1:2024, 6.13 applies to ISO/IEC 14882 (C++).</p>
+<p>The vulnerability as described in ISO/IEC 24772-1:2024, 6.13 applies to ISO/IEC 14882 (C++).</p>
 <p>Dereferencing a pointer with the value of <code class="sourceCode cpp"><span class="kw">nullptr</span></code> in ISO/IEC 14882 is undefined behavior <a href="#EWF">[EWF]</a>.</p>
 <p>Using pointers is inherently problematic especially for function parameters and return values, due to the following issues: - is a <code class="sourceCode cpp"><span class="kw">nullptr</span></code> value valid in context? - is there protection against dereference of a <code class="sourceCode cpp"><span class="kw">nullptr</span></code> value? - is it a single object or an array of objects? (<code class="sourceCode cpp">T[]</code> as a function parameter type is identical to <code class="sourceCode cpp">T*</code>) - what is the lifetime of the target of the pointer? - who has ownership of the target object?</p>
 <p>Using values instead of pointers sidesteps all pointer vulnerabilities, especially when returned from a function. For example, standard library containers like <code class="sourceCode cpp"><span class="bu">std::</span>vector</code> have value semantics and do not suffer from this vulnerability.</p>
