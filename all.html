@@ -1982,7 +1982,7 @@ It is not be clear whether the programmer intended to use the logical operator <
 <h2 id="switch-statements-and-static-analysis-cll">6.27 Switch Statements and Static Analysis [CLL]</h2>
 <h3 id="applicability-to-language">6.27.1 Applicability to language</h3>
 <p>The vulnerability as described in ISO/IEC 24772-1:2024, 6.27 exists in C++.</p>
-<p>Because of the way in which the switch-case statement in C++ is structured, it can be relatively easy to unintentionally omit the break statement between cases causing potential unintended execution of statements.</p>
+<p>Because of how the switch-case statement structure is specified by ISO/IEC 14882, it can be relatively easy the programmer to unintentionally omit the break statement between cases. This omission causes potentially unintended execution of statements.</p>
 <p>The switch statement has the form:</p>
 <div class="sourceCode" id="cb120"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb120-1"><a href="#cb120-1" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> abc = someExpression();</span>
 <span id="cb120-2"><a href="#cb120-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">/* … */</span></span>
