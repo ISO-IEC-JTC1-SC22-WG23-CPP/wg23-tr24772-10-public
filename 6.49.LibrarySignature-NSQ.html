@@ -217,7 +217,7 @@
 <h2 id="NSQ">6.49 Library Signature [NSQ]</h2>
 <h3 id="applicability-to-language">6.49.1 Applicability to language</h3>
 <p>The vulnerability as documented in ISO/IEC 24772-1:2024, 6.49 applies to C++.</p>
-<p>As a mitigation, the C++ <code class="sourceCode cpp"><span class="at">extern</span> <span class="st">&quot;C&quot;</span></code> linkage specifier usually provides simple interoperability with libraries using the C application binary interface (ABI).</p>
+<p>As a mitigation, ISO/IEC 14882 specifies that the <code class="sourceCode cpp"><span class="at">extern</span> <span class="st">&quot;C&quot;</span></code> linkage specifier can be used to provide simple interoperability with libraries using the C application binary interface (ABI).</p>
 <p>If signatures are specified in C-compatible header file, conditional compilation based on the predefined preprocessor constant <code>__cplusplus</code> can ensure, that a C++ compiler is also able to process the header file.</p>
 <h3 id="avoidance-mechanisms-for-language-users">6.49.2 Avoidance mechanisms for language users</h3>
 <p>To avoid the vulnerability or mitigate its ill effects, C++ software developers can:</p>
