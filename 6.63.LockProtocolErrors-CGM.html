@@ -216,7 +216,7 @@
 </header>
 <h2 id="CGM">6.63 Lock Protocol Errors [CGM]</h2>
 <h3 id="applicability-to-language">6.63.1 Applicability to language</h3>
-<p>The vulnerability as documented in ISO/IEC 24772-1:2024, 6.63 applies to ISO/IEC 14882 (C++).</p>
+<p>The vulnerability as documented in ISO/IEC 24772-1:2024, 6.63 applies to the C++ language as specified in ISO/IEC 14882:2023.</p>
 <p>ISO/IEC 14882 provides standard library mechanisms for thread synchronization. Accessing mutable data from multiple threads without appropriate synchroniztion creates a data race which is undefined behaviour <a href="#EWF">[EWF]</a>.</p>
 <p>ISO/IEC 14882 provides standardized parallel algorithms for a number of functions, such as <code class="sourceCode cpp">sort</code>, and <code class="sourceCode cpp">find</code>, which have been examined and tested in many C++ environments. These algorithms reduce the burden on the development team of creating and verifying their own parallel algorithms.</p>
 <p><strong>(need to explain why putting locks in wrapper functions reduces vulnerabilities)</strong></p>

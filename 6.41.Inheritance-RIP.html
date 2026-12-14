@@ -216,7 +216,7 @@
 </header>
 <h2 id="RIP">6.41 Inheritance [RIP]</h2>
 <h2 id="applicability-to-language">6.41.1 Applicability to language</h2>
-<p>The vulnerability as described in ISO/IEC 24772-1:2024, 6.41 applies to ISO/IEC 14882 (C++).</p>
+<p>The vulnerability as described in ISO/IEC 24772-1:2024, 6.41 applies to the C++ language as specified in ISO/IEC 14882:2023.</p>
 <p>The inheritance mechanism specified by ISO/IEC 14882 differs from most other programming languages that support inheritance, e.g.: - there is no implicit common base class; - defining a member with a name that is defined in a base class causes hiding the base class member in the derived class including all overloads with that name. (Full qualification via the base class name is required to access these hidden members); - dynamic polymorphism requires the use of references or pointers; and - private virtual member functions can be overridden in derived classes.</p>
 <p>A vulnerability similar to namespace issues (see [BJL]) can arise if a new <em>final overrider</em> is defined in one of multiple parents, which can result in a silent change to the semantics of an existing program, as shown in the following example.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> A {</span>
